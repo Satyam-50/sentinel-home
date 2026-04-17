@@ -1,0 +1,73 @@
+.app-shell {
+	min-height: 100vh;
+	padding: 1rem 1rem 0.85rem;
+	position: relative;
+	overflow: hidden;
+	background:
+		linear-gradient(165deg, #0f172a 0%, #020617 82%);
+}
+
+.app-shell::before {
+	content: "";
+	position: absolute;
+	inset: -15% -8% -8% -8%;
+	pointer-events: none;
+	background:
+		radial-gradient(circle at 16% 10%, rgba(14, 165, 233, var(--ambient-glow, 0.25)), transparent 45%),
+		radial-gradient(circle at 84% 78%, rgba(96, 165, 250, 0.14), transparent 42%),
+		radial-gradient(circle at 70% 20%, rgba(236, 72, 153, 0.08), transparent 34%);
+	filter: saturate(1.08);
+	z-index: 0;
+}
+
+.content-wrap {
+	max-width: 1440px;
+	margin: 0 auto;
+	position: relative;
+	z-index: 2;
+}
+
+.dashboard-layout {
+	display: grid;
+	grid-template-columns: 2fr 1fr;
+	gap: 1.05rem;
+	margin-top: 1.05rem;
+}
+
+.dashboard-layout > * {
+	animation: panel-in 520ms ease both;
+}
+
+.dashboard-layout > *:hover {
+	transform: translateY(-4px);
+}
+
+.secondary-row {
+	grid-template-columns: 1.2fr 0.8fr;
+	margin-bottom: 1.1rem;
+}
+
+@keyframes panel-in {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@media (max-width: 1100px) {
+	.dashboard-layout,
+	.secondary-row {
+		grid-template-columns: 1fr;
+		gap: 0.9rem;
+	}
+}
+
+@media (max-width: 700px) {
+	.app-shell {
+		padding: 0.8rem 0.65rem 0.6rem;
+	}
+}
