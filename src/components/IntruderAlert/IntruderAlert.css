@@ -7,18 +7,18 @@
 
 .intruder-popup {
   width: min(92vw, 420px);
-  background: rgba(15, 23, 42, 0.92);
-  border: 1px solid rgba(248, 113, 113, 0.8);
-  box-shadow: 0 0 30px rgba(239, 68, 68, 0.38);
+  background: var(--panel-bg);
+  border: 1px solid var(--danger-border);
+  box-shadow: 0 0 24px rgba(220, 38, 38, 0.3);
   padding: 1.1rem 1.15rem;
   border-radius: 1rem;
-  color: #fee2e2;
+  color: var(--text-primary);
   text-align: left;
   animation: alert-in 280ms ease, pulse-alert 1.6s infinite;
 }
 
 .intruder-popup h2 {
-  color: #fca5a5;
+  color: var(--accent-red);
   font-size: 1.25rem;
 }
 
@@ -30,7 +30,7 @@
 .intruder-popup button {
   margin-top: 0.9rem;
   padding: 0.55rem 0.95rem;
-  background: linear-gradient(135deg, #ef4444, #991b1b);
+  background: linear-gradient(135deg, var(--button-danger-from), var(--button-danger-to));
   border: none;
   color: #fff;
   cursor: pointer;
@@ -44,7 +44,7 @@
 }
 
 .intruder-popup button:hover {
-  box-shadow: 0 0 18px rgba(248, 113, 113, 0.45);
+  box-shadow: 0 0 18px rgba(220, 38, 38, 0.4);
   filter: brightness(1.07);
 }
 
@@ -61,7 +61,7 @@
 
 @keyframes pulse-alert {
   50% {
-    box-shadow: 0 0 40px rgba(248, 113, 113, 0.42);
+    box-shadow: 0 0 34px rgba(220, 38, 38, 0.4);
   }
 }
 

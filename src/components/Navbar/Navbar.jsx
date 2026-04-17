@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "./Navbar.css";
 
-const Navbar = () => {
+const Navbar = ({ theme, onToggleTheme }) => {
   const [time, setTime] = useState(
     new Date().toLocaleTimeString("en-GB", { hour12: false })
   );
@@ -38,10 +38,21 @@ const Navbar = () => {
           <span className="status-chip neutral">4 Feeds Live</span>
         </div>
       </div>
-      <div className="time-box">
-        <p>Live Time</p>
-        <span>{time}</span>
-        <small>{date}</small>
+      <div className="right-info">
+        <button
+          type="button"
+          className="theme-toggle"
+          onClick={onToggleTheme}
+          aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+        >
+          {theme === "dark" ? "Light Mode" : "Dark Mode"}
+        </button>
+
+        <div className="time-box">
+          <p>Live Time</p>
+          <span>{time}</span>
+          <small>{date}</small>
+        </div>
       </div>
     </header>
   );

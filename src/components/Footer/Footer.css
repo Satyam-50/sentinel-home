@@ -6,19 +6,19 @@
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  color: #cbd5e1;
+  color: var(--text-muted);
 }
 
 .glass-panel {
-  background: rgba(15, 23, 42, 0.58);
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  box-shadow: 0 10px 40px rgba(2, 6, 23, 0.42);
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 10px 40px var(--panel-shadow);
   backdrop-filter: blur(12px);
   border-radius: 1rem;
 }
 
 .footer-left p {
-  color: #f1f5f9;
+  color: var(--text-primary);
   font-weight: 700;
   letter-spacing: 0.01em;
 }
@@ -39,20 +39,20 @@
 }
 
 .footer-badge.safe {
-  color: #86efac;
-  background: rgba(21, 128, 61, 0.18);
-  border-color: rgba(74, 222, 128, 0.35);
+  color: var(--accent-green);
+  background: var(--success-bg);
+  border-color: var(--success-border);
 }
 
 .footer-badge.cloud {
-  color: #7dd3fc;
-  background: rgba(3, 105, 161, 0.18);
-  border-color: rgba(56, 189, 248, 0.35);
+  color: var(--accent-cyan);
+  background: var(--chip-neutral-bg);
+  border-color: var(--chip-neutral-border);
 }
 
 .footer-right {
   font-size: 0.82rem;
-  color: #a5b4fc;
+  color: var(--text-muted);
   text-align: right;
 }
 
