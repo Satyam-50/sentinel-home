@@ -29,32 +29,64 @@
   overflow: hidden;
   border-radius: 0.8rem;
   border: 1px solid rgba(148, 163, 184, 0.24);
-  min-height: 170px;
+  aspect-ratio: 16 / 9;
+  box-shadow: 0 0 0 rgba(56, 189, 248, 0);
 }
 
-.camera-card img {
+.camera-media {
   width: 100%;
-  height: 170px;
-  object-fit: cover;
+  height: 100%;
   transition: transform 0.35s ease;
+  object-fit: cover;
 }
 
-.camera-card:hover img {
+.camera-card video {
+  object-fit: cover;
+}
+
+.camera-card iframe {
+  border: 0;
+  pointer-events: none;
+}
+
+.camera-card:hover .camera-media {
   transform: scale(1.05);
 }
 
-.camera-card::after {
+.camera-card:hover {
+  box-shadow: 0 0 26px rgba(56, 189, 248, 0.2);
+}
+
+.cctv-overlay {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(to top, rgba(2, 6, 23, 0.72), rgba(2, 6, 23, 0.12) 52%);
+  z-index: 1;
 }
 
 .scanline {
   position: absolute;
-  inset: -100% 0 0;
-  background: linear-gradient(to bottom, transparent, rgba(125, 211, 252, 0.15), transparent);
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.03) 0,
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 2px,
+    transparent 5px
+  );
+  mix-blend-mode: screen;
+  opacity: 0.3;
   animation: scanline 3.8s linear infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.flicker {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.07);
+  animation: flicker 2.4s infinite;
   pointer-events: none;
   z-index: 2;
 }
@@ -64,8 +96,9 @@
   top: 0.45rem;
   left: 0.45rem;
   right: 0.45rem;
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem;
   align-items: center;
   font-size: 0.75rem;
   z-index: 3;
@@ -82,10 +115,24 @@
 }
 
 .cam-name {
+  grid-column: 1;
+  justify-self: start;
+  margin-top: 0.2rem;
   background: rgba(2, 6, 23, 0.66);
   padding: 0.2rem 0.5rem;
   border-radius: 999px;
   border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.camera-time {
+  justify-self: end;
+  color: #cbd5e1;
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  background: rgba(2, 6, 23, 0.62);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 999px;
+  padding: 0.2rem 0.45rem;
 }
 
 .modal {
@@ -106,15 +153,36 @@
   position: relative;
   width: min(100%, 980px);
   text-align: center;
-  animation: modal-in 240ms ease;
+  animation: modal-in 280ms ease;
 }
 
-.modal-content img {
+.modal-content .modal-media {
   width: 100%;
   max-height: 82vh;
-  object-fit: cover;
   border-radius: 0.9rem;
   border: 1px solid rgba(248, 250, 252, 0.25);
+}
+
+.modal-content video.modal-media {
+  object-fit: cover;
+}
+
+.modal-content iframe.modal-media {
+  height: min(82vh, 560px);
+  border: 0;
+}
+
+.back-modal {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  border: none;
+  padding: 0.45rem 0.72rem;
+  border-radius: 0.5rem;
+  background: rgba(15, 23, 42, 0.86);
+  color: #e2e8f0;
+  cursor: pointer;
+  border: 1px solid rgba(148, 163, 184, 0.4);
 }
 
 .modal-content p {
@@ -144,10 +212,20 @@
 
 @keyframes scanline {
   0% {
-    transform: translateY(0%);
+    transform: translateY(0);
   }
   100% {
-    transform: translateY(200%);
+    transform: translateY(8px);
+  }
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 0.06;
+  }
+  50% {
+    opacity: 0.13;
   }
 }
 

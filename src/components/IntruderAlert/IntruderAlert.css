@@ -1,66 +1,51 @@
-.intruder-overlay {
+.intruder-popup-wrap {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(127, 29, 29, 0.25);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  animation: flash 1s infinite;
+  top: 1rem;
+  right: 1rem;
   z-index: 80;
 }
 
-.screen-shake {
-  animation: flash 1s infinite, alarm-shake 480ms ease-in-out 2;
-}
-
-@keyframes flash {
-  50% {
-    background: rgba(185, 28, 28, 0.45);
-  }
-}
-
-.intruder-box {
-  width: min(92vw, 560px);
+.intruder-popup {
+  width: min(92vw, 420px);
   background: rgba(15, 23, 42, 0.92);
   border: 1px solid rgba(248, 113, 113, 0.8);
-  box-shadow: 0 0 40px rgba(239, 68, 68, 0.45);
-  padding: 1.4rem;
+  box-shadow: 0 0 30px rgba(239, 68, 68, 0.38);
+  padding: 1.1rem 1.15rem;
   border-radius: 1rem;
   color: #fee2e2;
-  text-align: center;
-  animation: alert-in 280ms ease;
+  text-align: left;
+  animation: alert-in 280ms ease, pulse-alert 1.6s infinite;
 }
 
-.intruder-box h2 {
+.intruder-popup h2 {
   color: #fca5a5;
+  font-size: 1.25rem;
 }
 
-.intruder-box p {
-  margin-top: 0.45rem;
-  font-size: 1.03rem;
+.intruder-popup p {
+  margin-top: 0.38rem;
+  font-size: 0.99rem;
 }
 
-.intruder-box button {
-  margin-top: 1rem;
-  padding: 0.65rem 1.1rem;
+.intruder-popup button {
+  margin-top: 0.9rem;
+  padding: 0.55rem 0.95rem;
   background: linear-gradient(135deg, #ef4444, #991b1b);
   border: none;
   color: #fff;
   cursor: pointer;
   border-radius: 0.7rem;
   font-weight: 700;
-  transition: transform 0.15s ease, box-shadow 0.3s ease;
+  transition: transform 0.15s ease, box-shadow 0.3s ease, filter 0.3s ease;
 }
 
-.intruder-box button:active {
+.intruder-popup button:active {
   transform: scale(0.95);
 }
 
-.intruder-box button:hover {
+.intruder-popup button:hover {
   box-shadow: 0 0 18px rgba(248, 113, 113, 0.45);
+  filter: brightness(1.07);
 }
 
 @keyframes alert-in {
@@ -74,6 +59,12 @@
   }
 }
 
+@keyframes pulse-alert {
+  50% {
+    box-shadow: 0 0 40px rgba(248, 113, 113, 0.42);
+  }
+}
+
 @keyframes alarm-shake {
   25% {
     transform: translateX(-6px);
@@ -83,5 +74,17 @@
   }
   75% {
     transform: translateX(-4px);
+  }
+}
+
+@media (max-width: 640px) {
+  .intruder-popup-wrap {
+    right: 0.6rem;
+    left: 0.6rem;
+    top: 0.7rem;
+  }
+
+  .intruder-popup {
+    width: 100%;
   }
 }

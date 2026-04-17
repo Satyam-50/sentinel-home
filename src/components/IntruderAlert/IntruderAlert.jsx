@@ -11,8 +11,8 @@ const IntruderAlert = () => {
   if (!show) return null;
 
   return (
-    <div className="intruder-overlay screen-shake">
-      <div className="intruder-box">
+    <div className="intruder-popup-wrap" role="alert" aria-live="assertive">
+      <div className="intruder-popup">
         <h2>Intruder Alert</h2>
         <p>⚠ Intruder Detected at Front Door</p>
 
